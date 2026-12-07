@@ -55,13 +55,18 @@
     .career .when { position: relative; padding-left: 1.12rem; border-left: 1px solid #b9c7d5; margin-left: .25rem; }
     .career .when::before { content: ''; position: absolute; top: .55rem; left: -.28rem; width: .5rem; height: .5rem; border: 1.5px solid var(--blue); background: white; border-radius: 50%; }
     h3 { font-size: 1.2rem; line-height: 1.5; font-weight: 730; letter-spacing: -.035em; }
-    .entry p,.work-list { color: var(--text); line-height: 1.75; }
+    .entry p,.work-list,.case-copy { color: var(--text); line-height: 1.75; }
+    .case-copy { max-width: 75ch; word-break: keep-all; overflow-wrap: anywhere; }
+    .case-details { margin: .85rem 0 1.55rem; border-top: 1px solid var(--line); }
+    .case-details > div { display: grid; grid-template-columns: 10.6rem minmax(0, 1fr); gap: 1.3rem; padding: .82rem 0; border-bottom: 1px solid var(--line); }
+    .case-details dt { color: var(--navy); font-weight: 680; }
+    .case-details dd { max-width: 72ch; color: var(--text); line-height: 1.75; }
     .entry h3 + p { margin-top: .15rem; }
-    .project + .project { margin-top: 1.15rem; padding-top: 1.15rem; border-top: 1px solid var(--line); }
+    .project + .project { margin-top: 2.15rem; padding-top: 1.65rem; border-top: 1px solid #9babbc; }
     .project-head { display: flex; gap: .33rem 1rem; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
     .project-head p { color: var(--muted); font-size: .9rem; }
     .stack { color: var(--blue); font: .87rem/1.65 var(--mono); margin: .22rem 0 .45rem; }
-    .scope-title { margin: .65em 0 .15em; color: var(--navy); font-size: .94em; }
+    .scope-title { margin: 1.15rem 0 .45rem; color: var(--navy); font-size: 1.03rem; }
     .work-list { list-style: square; padding-left: 1.06rem; }
     .work-list li { padding-left: .15rem; margin: .14rem 0; }
     .work-list li::marker { color: #556f86; font-size: .8em; }
@@ -94,16 +99,17 @@
       .section-title { gap: .55rem; margin-bottom: .85rem; }
       .skills { gap: .4rem; }
       .entry { grid-template-columns: 1fr; gap: .25rem; }
+      .case-details > div { grid-template-columns: 1fr; gap: .22rem; }
       .when small { display: inline; margin-left: .6rem; }
       .career .when { padding-left: 0; border: 0; margin: 0; }
       .career .when::before { display: none; }
       .project-head { display: block; }
       .certificate { display: block; }
     }
-    @page { size: A4; margin: 12mm 16mm; }
+    @page { size: A4; margin: 16mm 18mm; }
     @media print {
       * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      body { font: 10pt/1.45 var(--sans); background: white; }
+      body { font: 11pt/1.58 var(--sans); background: white; }
       .skip,.tools { display: none; }
       .sheet { width: 100%; border: 0; border-top: 2pt solid var(--navy); margin: 0; padding: 5mm 0 0; box-shadow: none; }
       .identity { display: flex; }
@@ -112,8 +118,13 @@
       .github,.email,.email strong { font-size: 9pt; }
       .github strong { font-size: 10pt; }
       .github strong::before { content: 'github.com/'; }
-      section { margin-top: 5mm; }
-      .section-title { margin-bottom: 2.5mm; gap: 2.5mm; break-after: avoid; }
+      section { margin-top: 6mm; }
+      .section-title { margin-bottom: 3mm; gap: 2.5mm; break-after: avoid; }
+      .scope-title { margin: 3mm 0 1.5mm; font-size: 11.5pt; break-after: avoid; }
+      .project-head,.stack { break-after: avoid; }
+      p,dd,li { orphans: 2; widows: 2; }
+      .case-details { margin: 2mm 0 3mm; }
+      .case-details > div { grid-template-columns: 34mm minmax(0,1fr); gap: 4mm; padding: 2.5mm 0; break-inside: avoid; }
       h2 { font-size: 13pt; }
       .section-title span { font-size: 8pt; }
       .skills { gap: 1.5mm; }
@@ -121,15 +132,17 @@
       .detail,.when small,.project-head p,.certificate h3 small { font-size: 9pt; }
       .entry { grid-template-columns: 37mm minmax(0,1fr); gap: 4mm; }
       .when { font-size: 9pt; }
-      .entry p,.work-list { line-height: 1.48; }
+      .entry p,.work-list,.case-copy,.case-details dd { line-height: 1.6; }
+      .case-copy { max-width: none; }
       h3 { font-size: 11.4pt; }
       .certificate h3 { font-size: 10pt; }
       .project-head,.certificate { display: flex; }
       .stack { font-size: 8.8pt; margin: .5mm 0 1mm; }
       .project + .project { margin-top: 2.2mm; padding-top: 2.2mm; }
+      #operations { break-before: page; margin-top: 0; padding-top: 0; border: 0; }
       .work-list li { margin: .35mm 0; }
       .certs .entry + .entry { padding-top: 1mm; margin-top: 1mm; }
-      .project,.entry { break-inside: avoid; }
+      .entry { break-inside: avoid; }
     }
   </style>
 </head>
@@ -158,7 +171,7 @@
       <div class="section-title"><h2 id="career-title">경력</h2><span aria-hidden="true">EXPERIENCE</span></div>
       <div class="entry">
         <div class="when"><time datetime="2022-02">2022.02</time> – <time datetime="2025-04">2025.04</time><small>3년 3개월</small></div>
-        <div><h3>나인아크</h3><p>드라칸 스튜디오 프로그램팀 · 서버 개발</p><p class="detail">에버소울의 게임 콘텐츠와 운영툴을 개발하고 라이브 서비스를 유지보수했습니다.</p></div>
+        <div><h3>나인아크</h3><p>드라칸 스튜디오 프로그램팀 · 서버 개발</p><p class="detail">에버소울 콘텐츠 서버와 운영툴 개발, 라이브 서비스 유지보수</p></div>
       </div>
     </section>
     <section id="projects" aria-labelledby="projects-title">
@@ -166,20 +179,29 @@
       <article class="project" id="game-server">
         <div class="project-head"><h3>에버소울 게임 서버</h3><p>서버 개발팀 4~5명</p></div>
         <p class="stack" lang="en">Node.js · JavaScript · MySQL · AWS · Redis</p>
-        <h4 class="scope-title" id="server-scope">단독 담당 업무</h4>
+        <h4 class="scope-title"> 길드 레이드 점수 집계와 리더보드</h4>
+        <p class="case-copy">레이드 전투 결과를 참여자의 개인 점수와 소속 길드 점수에 함께 반영하는 서버 로직 작성. 전투 종료 시점의 점수 집계부터 플레이어가 확인하는 전체 길드 순위 조회까지 단독 구현</p>
+        <dl class="case-details">
+          <div><dt>리더보드 조회</dt><dd>플레이어가 순위표를 열면 게임 서버에서 Redis에 저장된 전체 길드 순위를 조회해 클라이언트에 반환</dd></div>
+          <div><dt>점수 기록의 영속화</dt><dd>Redis의 순위 데이터가 유실될 경우에 대비해, 순위 산정의 근거가 되는 점수 기록을 DB에 별도 보관</dd></div>
+          <div><dt>재집계 시 정합성 검증</dt><dd>라이브 운영 중 길드 점수 총합을 다시 계산할 때, 재집계한 값과 DB에 보관한 점수 기록을 대조해 집계 결과의 정합성 검증</dd></div>
+        </dl>
+        <h4 class="scope-title" id="server-scope">그 밖의 단독 담당 업무</h4>
         <ul class="work-list" aria-labelledby="server-scope">
-          <li>우편 시스템과 영지 콘텐츠의 서버 기능을 개발하고 유지보수했습니다.</li>
-          <li>차원의 미궁, 길드 레이드, 오색의 비경에 필요한 서버 로직을 구현했습니다.</li>
-          <li>담당 콘텐츠의 변경 사항을 라이브 업데이트에 반영하고 관련 서버 기능을 수정·개선했습니다.</li>
+          <li>우편 시스템과 영지 콘텐츠의 서버 기능 개발 및 유지보수</li>
+          <li>차원의 미궁과 오색의 비경 콘텐츠의 서버 로직 구현</li>
+          <li>라이브 업데이트에 맞춰 담당 콘텐츠의 변경 사항을 반영하고 기존 서버 기능 수정·개선</li>
         </ul>
       </article>
       <article class="project" id="operations">
         <div class="project-head"><h3>에버소울 운영툴</h3></div>
         <p class="stack" lang="en">React</p>
-        <ul class="work-list">
-          <li>운영팀이 사용하는 관리자 화면을 직접 개발하고 기존 에버소울 서버 API와 연결했습니다.</li>
-          <li>관리자 화면에서 유저 정보와 로그를 조회하고 재화·아이템을 지급하는 기능을 구현했습니다.</li>
-        </ul>
+        <h4 class="scope-title">React 관리자 화면과 게임 서버 API 연동</h4>
+        <p class="case-copy">라이브 운영팀의 유저 조회와 재화·아이템 지급을 위한 React 관리자 화면 직접 개발. 화면에서 운영 명령을 실행할 수 있도록 기존 에버소울 게임 서버 API 연동</p>
+        <dl class="case-details">
+          <div><dt>유저 정보·로그 조회</dt><dd>운영자가 특정 유저를 조회하면 API 응답에 담긴 유저 정보를 관리자 화면에 표시. 같은 운영툴에서 서비스 기록을 확인할 수 있도록 게임 로그 조회 기능 구현</dd></div>
+          <div><dt>재화·아이템 지급</dt><dd>운영자가 대상 유저와 지급할 재화·아이템을 지정하면 해당 유저에 대한 지급 요청을 구성해 게임 서버 API로 전달</dd></div>
+        </dl>
       </article>
     </section>
     <section id="education" aria-labelledby="education-title">
@@ -193,7 +215,7 @@
       <div class="section-title"><h2 id="awards-title">공모전·수상</h2><span aria-hidden="true">AWARDS</span></div>
       <div class="entry">
         <time class="when" datetime="2021-06">2021.06</time>
-        <div><h3>충남글로벌게임센터 게임 창업 공모전</h3><p>GSHS 팀에서 Unity 기반 비주얼 노벨 시스템의 기획과 개발을 맡았습니다.</p><p class="detail">우수팀 8팀 중 한 팀으로 선정 · 팀 상금 200만 원</p></div>
+        <div><h3>충남글로벌게임센터 게임 창업 공모전</h3><p>GSHS 팀에서 Unity 기반 비주얼 노벨 시스템 기획·개발</p><p class="detail">우수팀 8팀 중 한 팀으로 선정 · 팀 상금 200만 원</p></div>
       </div>
     </section>
     <section id="certifications" class="certs" aria-labelledby="certs-title">
