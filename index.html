@@ -47,11 +47,8 @@
     h2 { font-size: 1.38rem; line-height: 1.3; font-weight: 750; letter-spacing: -.05em; color: var(--navy); }
     .section-title span { font: .76rem/1.5 var(--mono); letter-spacing: .085em; color: var(--muted); }
     .section-title::after { content: ''; align-self: center; flex: 1; height: 1px; background: #70859c; }
-    .skills { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1.45fr) repeat(2,minmax(0,.85fr)); }
-    .skills > div { padding: 0 1.4rem; border-left: 1px solid var(--line); }
-    .skills > div:first-child { border: 0; padding-left: 0; }
-    .skills dt { font-size: .88rem; color: var(--muted); font-weight: 650; margin-bottom: .13rem; }
-    .skills dd { font-weight: 600; letter-spacing: -.025em; }
+    .skills { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; list-style: none; }
+    .skills li { flex: 1 0 auto; padding: .38rem .75rem; border: 1px solid #d8e2ec; border-radius: .32rem; background: #edf2f7; color: var(--navy); font: 600 .93rem/1.5 var(--mono); text-align: center; white-space: nowrap; }
     .entry { display: grid; grid-template-columns: 11.3rem minmax(0,1fr); gap: 1.55rem; }
     .when { font: .91rem/1.65 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: .15rem; }
     .when small { display: block; font: .88rem/1.8 var(--sans); color: var(--muted); }
@@ -64,6 +61,7 @@
     .project-head { display: flex; gap: .33rem 1rem; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
     .project-head p { color: var(--muted); font-size: .9rem; }
     .stack { color: var(--blue); font: .87rem/1.65 var(--mono); margin: .22rem 0 .45rem; }
+    .scope-title { margin: .65em 0 .15em; color: var(--navy); font-size: .94em; }
     .work-list { list-style: square; padding-left: 1.06rem; }
     .work-list li { padding-left: .15rem; margin: .14rem 0; }
     .work-list li::marker { color: #556f86; font-size: .8em; }
@@ -77,7 +75,7 @@
       .tools,.sheet { width: calc(100% - 2rem); }
       .sheet { padding: 2rem 1.5rem; }
       .entry { grid-template-columns: 9.1rem minmax(0,1fr); gap: 1rem; }
-      .skills > div { padding-inline: .8rem; }
+      .skills li { flex: 0 0 auto; }
     }
     @media(max-width: 560px) {
       body { background: white; }
@@ -94,8 +92,7 @@
       .github strong { font-size: .95rem; }
       section { margin-top: 1.8rem; }
       .section-title { gap: .55rem; margin-bottom: .85rem; }
-      .skills { grid-template-columns: 1fr; gap: .42rem; }
-      .skills > div,.skills > div:first-child { display: grid; grid-template-columns: 6.25rem 1fr; gap: .55rem; border: 0; padding: 0; align-items: baseline; }
+      .skills { gap: .4rem; }
       .entry { grid-template-columns: 1fr; gap: .25rem; }
       .when small { display: inline; margin-left: .6rem; }
       .career .when { padding-left: 0; border: 0; margin: 0; }
@@ -119,9 +116,9 @@
       .section-title { margin-bottom: 2.5mm; gap: 2.5mm; break-after: avoid; }
       h2 { font-size: 13pt; }
       .section-title span { font-size: 8pt; }
-      .skills { display: grid; grid-template-columns: 1.25fr 1.45fr .85fr .85fr; }
-      .skills > div,.skills > div:first-child { display: block; }
-      .skills dt,.detail,.when small,.project-head p,.certificate h3 small { font-size: 9pt; }
+      .skills { gap: 1.5mm; }
+      .skills li { flex: 1 0 auto; padding: 1mm 2mm; font-size: 9pt; }
+      .detail,.when small,.project-head p,.certificate h3 small { font-size: 9pt; }
       .entry { grid-template-columns: 37mm minmax(0,1fr); gap: 4mm; }
       .when { font-size: 9pt; }
       .entry p,.work-list { line-height: 1.48; }
@@ -152,12 +149,10 @@
     </header>
     <section aria-labelledby="skills-title">
       <div class="section-title"><h2 id="skills-title">기술 스택</h2><span aria-hidden="true">SKILLS</span></div>
-      <dl class="skills">
-        <div><dt>게임 서버</dt><dd>Node.js · JavaScript</dd></div>
-        <div><dt>데이터·인프라</dt><dd>MySQL · Redis · AWS</dd></div>
-        <div><dt>운영툴</dt><dd>React</dd></div>
-        <div><dt>개발 도구</dt><dd lang="en">Git · Jenkins</dd></div>
-      </dl>
+      <ul class="skills" lang="en" aria-labelledby="skills-title">
+        <li>Node.js</li><li>JavaScript</li><li>MySQL</li><li>Redis</li>
+        <li>AWS</li><li>React</li><li>Git</li><li>Jenkins</li>
+      </ul>
     </section>
     <section class="career" id="career" aria-labelledby="career-title">
       <div class="section-title"><h2 id="career-title">경력</h2><span aria-hidden="true">EXPERIENCE</span></div>
@@ -171,10 +166,11 @@
       <article class="project" id="game-server">
         <div class="project-head"><h3>에버소울 게임 서버</h3><p>서버 개발팀 4~5명</p></div>
         <p class="stack" lang="en">Node.js · JavaScript · MySQL · AWS · Redis</p>
-        <ul class="work-list">
+        <h4 class="scope-title" id="server-scope">단독 담당 업무</h4>
+        <ul class="work-list" aria-labelledby="server-scope">
           <li>우편 시스템과 영지 콘텐츠의 서버 기능을 개발하고 유지보수했습니다.</li>
           <li>차원의 미궁, 길드 레이드, 오색의 비경에 필요한 서버 로직을 구현했습니다.</li>
-          <li>라이브 업데이트에 따른 콘텐츠 변경 사항을 서버에 반영하고 기존 기능을 수정·개선했습니다.</li>
+          <li>담당 콘텐츠의 변경 사항을 라이브 업데이트에 반영하고 관련 서버 기능을 수정·개선했습니다.</li>
         </ul>
       </article>
       <article class="project" id="operations">
