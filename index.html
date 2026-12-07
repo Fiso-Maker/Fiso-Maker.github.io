@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f4f7">
-  <meta name="description" content="서버 개발자 연준서의 포트폴리오. 에버소울 게임 서버와 사내 운영툴 개발 경험, 개인 프로젝트 OpsDesk의 승인 처리와 감사 로그 검증 사례를 소개합니다.">
-  <title>연준서 · 서버 개발자 | Fiso-Maker</title>
+  <meta name="description" content="게임 서버 개발자 연준서의 포트폴리오. 에버소울 게임 서버·운영툴 개발 경력과 운영 요청의 동시 승인 및 감사 기록을 다룬 개인 프로젝트 OpsDesk.">
+  <title>연준서 · 게임 서버 개발자 | Fiso-Maker</title>
   <style>
     :root {
       color-scheme: light;
@@ -61,6 +61,7 @@
     .case-details > div { display: grid; grid-template-columns: 10.6rem minmax(0, 1fr); gap: 1.3rem; padding: .82rem 0; border-bottom: 1px solid var(--line); }
     .case-details dt { color: var(--navy); font-weight: 680; }
     .case-details dd { max-width: 72ch; color: var(--text); line-height: 1.75; }
+    .project-links { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; font-size: .93rem; }
     .entry h3 + p { margin-top: .15rem; }
     .project + .project { margin-top: 2.15rem; padding-top: 1.65rem; border-top: 1px solid #9babbc; }
     .project-head { display: flex; gap: .33rem 1rem; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
@@ -106,10 +107,10 @@
       .project-head { display: block; }
       .certificate { display: block; }
     }
-    @page { size: A4; margin: 13mm 16mm; }
+    @page { size: A4; margin: 16mm 18mm; }
     @media print {
       * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      body { font: 10pt/1.48 var(--sans); background: white; }
+      body { font: 10.5pt/1.48 var(--sans); background: white; }
       .skip,.tools { display: none; }
       .sheet { width: 100%; border: 0; border-top: 2pt solid var(--navy); margin: 0; padding: 5mm 0 0; box-shadow: none; }
       .identity { display: flex; }
@@ -118,13 +119,13 @@
       .github,.email,.email strong { font-size: 9pt; }
       .github strong { font-size: 10pt; }
       .github strong::before { content: 'github.com/'; }
-      section { margin-top: 4mm; }
-      .section-title { margin-bottom: 3mm; gap: 2.5mm; break-after: avoid; }
-      .scope-title { margin: 3mm 0 1.5mm; font-size: 11.5pt; break-after: avoid; }
+      section { margin-top: 3.5mm; }
+      .section-title { margin-bottom: 1.8mm; gap: 2.5mm; break-after: avoid; }
+      .scope-title { margin: 2mm 0 1mm; font-size: 11pt; break-after: avoid; }
       .project-head,.stack { break-after: avoid; }
       p,dd,li { orphans: 2; widows: 2; }
-      .case-details { margin: 2mm 0 3mm; }
-      .case-details > div { grid-template-columns: 34mm minmax(0,1fr); gap: 4mm; padding: 1.8mm 0; break-inside: avoid; }
+      .case-details { margin: 1.5mm 0 2mm; }
+      .case-details > div { grid-template-columns: 34mm minmax(0,1fr); gap: 3mm; padding: 1.6mm 0; break-inside: avoid; }
       h2 { font-size: 13pt; }
       .section-title span { font-size: 8pt; }
       .skills { gap: 1.5mm; }
@@ -132,14 +133,14 @@
       .detail,.when small,.project-head p,.certificate h3 small { font-size: 9pt; }
       .entry { grid-template-columns: 37mm minmax(0,1fr); gap: 4mm; }
       .when { font-size: 9pt; }
-      .entry p,.work-list,.case-copy,.case-details dd { line-height: 1.5; }
+      .entry p,.work-list,.case-copy,.case-details dd { line-height: 1.48; }
       .case-copy { max-width: none; }
       h3 { font-size: 11.4pt; }
       .certificate h3 { font-size: 10pt; }
       .project-head,.certificate { display: flex; }
       .stack { font-size: 8.8pt; margin: .5mm 0 1mm; }
       .project + .project { margin-top: 2.2mm; padding-top: 2.2mm; }
-      #operations { break-before: page; margin-top: 0; padding-top: 0; border: 0; }
+      #personal-projects { break-before: page; margin-top: 0; }
       .work-list li { margin: .35mm 0; }
       .certs .entry + .entry { padding-top: 1mm; margin-top: 1mm; }
       .entry { break-inside: avoid; }
@@ -149,12 +150,12 @@
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
   <div class="tools">
-    <nav aria-label="이력서 목차"><a href="#career">경력</a><a href="#projects">프로젝트</a><a href="#opsdesk">OpsDesk</a><a href="#education">학력</a><a href="#awards">수상</a><a href="#certifications">자격증</a></nav>
+    <nav aria-label="이력서 목차"><a href="#career">경력</a><a href="#projects">현업 프로젝트</a><a href="#personal-projects">개인 프로젝트</a><a href="#education">학력</a><a href="#awards">수상</a><a href="#certifications">자격증</a></nav>
     <button type="button" id="print" hidden>인쇄</button>
   </div>
   <main class="sheet" id="main">
     <header class="identity">
-      <div><p class="role">서버 개발자</p><h1>연준서</h1></div>
+      <div><p class="role">게임 서버 개발자</p><h1>연준서</h1></div>
       <address class="contact">
         <a class="github" href="https://github.com/Fiso-Maker" aria-label="Fiso-Maker의 GitHub 프로필">GitHub<strong>Fiso-Maker</strong></a>
         <a class="email" href="mailto:youn110158@naver.com"><span>이메일</span><strong>youn110158@naver.com</strong></a>
@@ -165,21 +166,22 @@
       <ul class="skills" lang="en" aria-labelledby="skills-title">
         <li>Node.js</li><li>JavaScript</li><li>MySQL</li><li>Redis</li>
         <li>AWS</li><li>React</li><li>Git</li><li>Jenkins</li>
+        <li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>Jest</li>
       </ul>
     </section>
     <section class="career" id="career" aria-labelledby="career-title">
       <div class="section-title"><h2 id="career-title">경력</h2><span aria-hidden="true">EXPERIENCE</span></div>
       <div class="entry">
-        <div class="when"><time datetime="2022-02">2022.02</time> – <time datetime="2025-04">2025.04</time><small>3년 2개월</small></div>
+        <div class="when"><time datetime="2022-02">2022.02</time> – <time datetime="2025-04">2025.04</time><small>3년 3개월</small></div>
         <div><h3>나인아크</h3><p>드라칸 스튜디오 프로그램팀 · 서버 개발</p><p class="detail">에버소울 콘텐츠 서버와 운영툴 개발, 라이브 서비스 유지보수</p></div>
       </div>
     </section>
     <section id="projects" aria-labelledby="projects-title">
-      <div class="section-title"><h2 id="projects-title">주요 프로젝트</h2><span aria-hidden="true">PROJECTS</span></div>
+      <div class="section-title"><h2 id="projects-title">현업 프로젝트</h2><span aria-hidden="true">PROJECTS</span></div>
       <article class="project" id="game-server">
         <div class="project-head"><h3>에버소울 게임 서버</h3><p>서버 개발팀 4~5명</p></div>
         <p class="stack" lang="en">Node.js · JavaScript · MySQL · AWS · Redis</p>
-        <h4 class="scope-title"> 길드 레이드 점수 집계와 리더보드</h4>
+        <h4 class="scope-title">단독 개발 사례 · 길드 레이드 점수 집계와 리더보드</h4>
         <p class="case-copy">레이드 전투 결과를 참여자의 개인 점수와 소속 길드 점수에 함께 반영하는 서버 로직 작성. 전투 종료 시점의 점수 집계부터 플레이어가 확인하는 전체 길드 순위 조회까지 단독 구현</p>
         <dl class="case-details">
           <div><dt>리더보드 조회</dt><dd>플레이어가 순위표를 열면 게임 서버에서 Redis에 저장된 전체 길드 순위를 조회해 클라이언트에 반환</dd></div>
@@ -195,24 +197,28 @@
       </article>
       <article class="project" id="operations">
         <div class="project-head"><h3>에버소울 운영툴</h3></div>
-        <p class="stack" lang="en">React · Node.js · Express · MySQL · Jenkins · AWS Elastic Beanstalk</p>
-        <h4 class="scope-title">운영 명령의 실행 경로와 권한 관리</h4>
-        <p class="case-copy">GM과 QA가 유저 조회·아이템 지급·로그 확인을 할 수 있도록 운영툴을 개발했습니다. 게임 규칙이나 Redis 데이터가 필요한 작업은 게임 서버 API에 맡겼습니다. 콘텐츠가 바뀔 때 양쪽의 지급 규칙이 달라지는 문제를 피하기 위해서입니다. 게임 로직과 독립적인 데이터 수정은 운영툴에서 직접 처리했습니다.</p>
+        <p class="stack" lang="en">React</p>
+        <h4 class="scope-title">React 관리자 화면과 게임 서버 API 연동</h4>
+        <p class="case-copy">라이브 운영팀의 유저 조회와 재화·아이템 지급을 위한 React 관리자 화면 직접 개발. 화면에서 운영 명령을 실행할 수 있도록 기존 에버소울 게임 서버 API 연동</p>
         <dl class="case-details">
-          <div><dt>인증과 사용 이력</dt><dd>관리자·GM·QA 계정별로 메뉴를 나누고 Express 미들웨어에서 세션과 기능 권한을 확인했습니다. 누가 언제 어떤 기능을 어떤 조회 조건으로 호출했는지 남기고, 최근 100건부터 이전 기록을 조회할 수 있게 했습니다.</dd></div>
-          <div><dt>아이템 지급과 접속 상태</dt><dd>우편 지급과 대상 유저의 가방에 직접 넣는 기능을 구현했습니다. 접속 중인 유저는 게임 서버가 다음 주기 요청에서 Redis 표시를 확인하고 클라이언트에 재접속을 요청하도록 했습니다.</dd></div>
+          <div><dt>유저 정보·로그 조회</dt><dd>운영자가 특정 유저를 조회하면 API 응답에 담긴 유저 정보를 관리자 화면에 표시. 같은 운영툴에서 서비스 기록을 확인할 수 있도록 게임 로그 조회 기능 구현</dd></div>
+          <div><dt>재화·아이템 지급</dt><dd>운영자가 대상 유저와 지급할 재화·아이템을 지정하면 해당 유저에 대한 지급 요청을 구성해 게임 서버 API로 전달</dd></div>
         </dl>
       </article>
-      <article class="project" id="opsdesk">
-        <div class="project-head"><h3>OpsDesk · 사내 업무 요청과 승인</h3><p>개인 프로젝트</p></div>
-        <p class="stack" lang="en">TypeScript · NestJS · React · PostgreSQL · Jest</p>
-        <p class="case-copy">두 승인자가 같은 요청을 동시에 검토할 때 어떤 결정과 감사 기록이 남아야 할지를 다뤘습니다. 합성 계정으로 요청자·승인자·감사자 역할을 나눴고, 자기 요청의 승인과 반려를 서버에서 차단합니다.</p>
+    </section>
+    <section id="personal-projects" aria-labelledby="personal-title">
+      <div class="section-title"><h2 id="personal-title">개인 프로젝트</h2><span aria-hidden="true">PERSONAL PROJECT</span></div>
+      <article class="project" id="opsdesk" aria-labelledby="opsdesk-title">
+        <div class="project-head"><h3 id="opsdesk-title">OpsDesk · 운영 요청 승인 시스템</h3></div>
+        <p class="stack" lang="en">TypeScript · NestJS · PostgreSQL · React · Jest</p>
+        <p class="case-copy">운영 요청의 등록·승인·반려 과정을 합성 데이터로 재현한 로컬 웹 애플리케이션. AI를 활용해 백엔드 초안을 작성하고, 실제 PostgreSQL과 HTTP API를 대상으로 승인 경합과 감사 기록의 일관성 검증</p>
+        <h4 class="scope-title">두 승인자가 같은 요청을 동시에 처리하는 경우</h4>
         <dl class="case-details">
-          <div><dt>승인 경합과 롤백</dt><dd>대기 상태의 타인 요청만 갱신하는 PostgreSQL 조건부 UPDATE와 감사 기록 INSERT를 한 트랜잭션으로 묶었습니다. 두 승인자의 요청을 같은 행에서 경합시키면 한 건만 성공했고, 감사 기록 저장에 실패하면 결정도 함께 취소됐습니다.</dd></div>
-          <div><dt>AI 코드 검증</dt><dd>초안은 같은 승인 건에서 감사 로그가 결정 시각보다 먼저 찍혔습니다. 결정에는 현재 시각을, 감사 로그에는 트랜잭션 시작 시각을 쓴 것이 원인이었습니다. 로그가 결정 행의 시각을 그대로 쓰도록 수정한 뒤 같은 통합 테스트가 16개 통과·1개 실패에서 17개 모두 통과로 바뀌었습니다.</dd></div>
+          <div><dt>권한과 상태 전이</dt><dd>요청자는 본인 요청을 조회하고, 승인자는 다른 사람이 등록한 대기 요청만 처리하도록 서버에서 권한 검사. 같은 요청에 승인과 반려가 동시에 도착해도 먼저 확정된 결정 한 건만 남도록 PostgreSQL 조건부 갱신 적용</dd></div>
+          <div><dt>감사 기록의 원자성</dt><dd>최종 결정과 감사 로그를 같은 트랜잭션에 저장. 결정 행에 저장된 시각을 감사 로그에도 사용해 두 기록의 시각을 일치시키고, 로그 저장 실패 시 요청 상태까지 함께 롤백</dd></div>
+          <div><dt>HTTP 통합 테스트</dt><dd>두 승인자의 요청이 경합할 때 성공 응답과 충돌 응답이 각각 한 건이고, DB에도 결정 로그가 한 건만 남는지 확인. 별도 테스트에서는 감사 로그 저장 실패 후 요청이 대기 상태로 유지되는지 검증. 감사 시각 수정 후 Jest 통합 테스트 17건 모두 통과</dd></div>
         </dl>
-        <p class="detail">AI 코딩 도구는 이 개인 프로젝트의 코드 작성과 검증에 사용했습니다. 나인아크 재직 당시에는 사용하지 않았습니다.</p>
-        <p><a href="https://github.com/Fiso-Maker/OpsDesk">소스 코드와 실행 방법</a> · <a href="https://github.com/Fiso-Maker/OpsDesk/blob/main/docs/ai-verification.md">수정 전후 테스트 기록</a></p>
+        <div class="project-links"><a href="https://github.com/Fiso-Maker/OpsDesk">GitHub 저장소</a><a href="https://github.com/Fiso-Maker/OpsDesk/blob/main/docs/images/requests.png">실행 화면</a><a href="https://github.com/Fiso-Maker/OpsDesk/blob/main/docs/ai-verification.md">테스트·수정 기록</a></div>
       </article>
     </section>
     <section id="education" aria-labelledby="education-title">
