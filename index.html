@@ -1,0 +1,119 @@
+      .skills { grid-template-columns: 1fr; gap: .42rem; }
+      .skills > div,.skills > div:first-child { display: grid; grid-template-columns: 6.25rem 1fr; gap: .55rem; border: 0; padding: 0; align-items: baseline; }
+      .entry { grid-template-columns: 1fr; gap: .25rem; }
+      .when small { display: inline; margin-left: .6rem; }
+      .career .when { padding-left: 0; border: 0; margin: 0; }
+      .career .when::before { display: none; }
+      .project-head { display: block; }
+      .certificate { display: block; }
+    }
+    @page { size: A4; margin: 12mm 16mm; }
+    @media print {
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      body { font: 10pt/1.45 var(--sans); background: white; }
+      .skip,.tools { display: none; }
+      .sheet { width: 100%; border: 0; border-top: 2pt solid var(--navy); margin: 0; padding: 5mm 0 0; box-shadow: none; }
+      .identity { display: flex; }
+      h1 { font-size: 32pt; margin-top: 0; }
+      .role { font-size: 11pt; }
+      .github,.email,.email strong { font-size: 9pt; }
+      .github strong { font-size: 10pt; }
+      .github strong::before { content: 'github.com/'; }
+      section { margin-top: 5mm; }
+      .section-title { margin-bottom: 2.5mm; gap: 2.5mm; break-after: avoid; }
+      h2 { font-size: 13pt; }
+      .section-title span { font-size: 8pt; }
+      .skills { display: grid; grid-template-columns: 1.25fr 1.45fr .85fr .85fr; }
+      .skills > div,.skills > div:first-child { display: block; }
+      .skills dt,.detail,.when small,.project-head p,.certificate h3 small { font-size: 9pt; }
+      .entry { grid-template-columns: 37mm minmax(0,1fr); gap: 4mm; }
+      .when { font-size: 9pt; }
+      .entry p,.work-list { line-height: 1.48; }
+      h3 { font-size: 11.4pt; }
+      .certificate h3 { font-size: 10pt; }
+      .project-head,.certificate { display: flex; }
+      .stack { font-size: 8.8pt; margin: .5mm 0 1mm; }
+      .project + .project { margin-top: 2.2mm; padding-top: 2.2mm; }
+      .work-list li { margin: .35mm 0; }
+      .certs .entry + .entry { padding-top: 1mm; margin-top: 1mm; }
+      .project,.entry { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <div class="tools">
+    <nav aria-label="이력서 목차"><a href="#career">경력</a><a href="#projects">프로젝트</a><a href="#education">학력</a><a href="#awards">수상</a><a href="#certifications">자격증</a></nav>
+    <button type="button" id="print" hidden>인쇄</button>
+  </div>
+  <main class="sheet" id="main">
+    <header class="identity">
+      <div><p class="role">게임 서버 개발자</p><h1>연준서</h1></div>
+      <address class="contact">
+        <a class="github" href="https://github.com/Fiso-Maker" aria-label="Fiso-Maker의 GitHub 프로필">GitHub<strong>Fiso-Maker</strong></a>
+        <a class="email" href="mailto:youn110158@naver.com"><span>이메일</span><strong>youn110158@naver.com</strong></a>
+      </address>
+    </header>
+    <section aria-labelledby="skills-title">
+      <div class="section-title"><h2 id="skills-title">기술 스택</h2><span aria-hidden="true">SKILLS</span></div>
+      <dl class="skills">
+        <div><dt>게임 서버</dt><dd>Node.js · JavaScript</dd></div>
+        <div><dt>데이터·인프라</dt><dd>MySQL · Redis · AWS</dd></div>
+        <div><dt>운영툴</dt><dd>React</dd></div>
+        <div><dt>개발 도구</dt><dd lang="en">Git · Jenkins</dd></div>
+      </dl>
+    </section>
+    <section class="career" id="career" aria-labelledby="career-title">
+      <div class="section-title"><h2 id="career-title">경력</h2><span aria-hidden="true">EXPERIENCE</span></div>
+      <div class="entry">
+        <div class="when"><time datetime="2022-02">2022.02</time> – <time datetime="2025-04">2025.04</time><small>3년 3개월</small></div>
+        <div><h3>나인아크</h3><p>드라칸 스튜디오 프로그램팀 · 서버 개발</p><p class="detail">에버소울의 게임 콘텐츠와 운영툴을 개발하고 라이브 서비스를 유지보수했습니다.</p></div>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-title"><h2 id="projects-title">주요 프로젝트</h2><span aria-hidden="true">PROJECTS</span></div>
+      <article class="project" id="game-server">
+        <div class="project-head"><h3>에버소울 게임 서버</h3><p>서버 개발팀 4~5명</p></div>
+        <p class="stack" lang="en">Node.js · JavaScript · MySQL · AWS · Redis</p>
+        <ul class="work-list">
+          <li>우편 시스템과 영지 콘텐츠의 서버 기능을 개발하고 유지보수했습니다.</li>
+          <li>차원의 미궁, 길드 레이드, 오색의 비경에 필요한 서버 로직을 구현했습니다.</li>
+          <li>라이브 업데이트에 따른 콘텐츠 변경 사항을 서버에 반영하고 기존 기능을 수정·개선했습니다.</li>
+        </ul>
+      </article>
+      <article class="project" id="operations">
+        <div class="project-head"><h3>에버소울 운영툴</h3></div>
+        <p class="stack" lang="en">React</p>
+        <ul class="work-list">
+          <li>운영팀이 사용하는 관리자 화면을 직접 개발하고 기존 에버소울 서버 API와 연결했습니다.</li>
+          <li>관리자 화면에서 유저 정보와 로그를 조회하고 재화·아이템을 지급하는 기능을 구현했습니다.</li>
+        </ul>
+      </article>
+    </section>
+    <section id="education" aria-labelledby="education-title">
+      <div class="section-title"><h2 id="education-title">학력</h2><span aria-hidden="true">EDUCATION</span></div>
+      <div class="entry">
+        <div class="when"><time datetime="2021-03">2021.03</time> – <time datetime="2024-02">2024.02</time></div>
+        <div><h3>가천대학교</h3><p>미래산업대학 게임영상학과 · 학사</p><p class="detail"><span class="gpa">학점 4.2 / 4.5</span> · 4년제 과정 3년 조기졸업</p></div>
+      </div>
+    </section>
+    <section id="awards" aria-labelledby="awards-title">
+      <div class="section-title"><h2 id="awards-title">공모전·수상</h2><span aria-hidden="true">AWARDS</span></div>
+      <div class="entry">
+        <time class="when" datetime="2021-06">2021.06</time>
+        <div><h3>충남글로벌게임센터 게임 창업 공모전</h3><p>GSHS 팀에서 Unity 기반 비주얼 노벨 시스템의 기획과 개발을 맡았습니다.</p><p class="detail">우수팀 8팀 중 한 팀으로 선정 · 팀 상금 200만 원</p></div>
+      </div>
+    </section>
+    <section id="certifications" class="certs" aria-labelledby="certs-title">
+      <div class="section-title"><h2 id="certs-title">자격증</h2><span aria-hidden="true">CERTIFICATIONS</span></div>
+      <div class="entry"><time class="when" datetime="2020-08">2020.08</time><div class="certificate"><h3>정보처리기능사 <small>(현 프로그래밍기능사)</small></h3><p class="detail">한국산업인력공단</p></div></div>
+      <div class="entry"><time class="when" datetime="2018-06">2018.06</time><div class="certificate"><h3>워드프로세서</h3><p class="detail">대한상공회의소</p></div></div>
+    </section>
+  </main>
+  <script>
+    const printButton = document.getElementById('print');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
