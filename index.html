@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182527">
-  <meta name="description" content="게임 서버 개발자 연준서. OpsDesk와 RankingBoard, 팀 프로젝트 GSHS·Stack·NYPC, 에버소울 게임 서버와 운영툴 개발 경험.">
+  <meta name="description" content="게임 서버 개발자 연준서. 에버소울 게임 서버와 운영툴 개발 경력, 개인 프로젝트 OpsDesk·RankingBoard, 팀 프로젝트 GSHS·Stack·NYPC.">
   <title>연준서 | 게임 서버 개발 포트폴리오</title>
   <style>
     :root {
@@ -146,7 +146,7 @@
       .points li { margin: .8mm 0; }
       .project + .project { margin-top: 3.5mm; padding-top: 2.5mm; }
       .personal { border: 0; }
-      #teams,#work { break-before: page; }
+      #projects,#teams { break-before: page; }
       .game-still { max-width: 65mm; margin: 2mm 0; break-inside: avoid; }
       .game-still figcaption { font-size: 8.5pt; }
       .ops-layout { grid-template-columns: minmax(0,1fr) 47mm; gap: 5mm; }
@@ -164,19 +164,19 @@
   </style>
 </head>
 <body>
-  <a class="skip" href="#projects">프로젝트 본문으로 이동</a>
+  <a class="skip" href="#work">현업 경력으로 이동</a>
   <header class="cover" id="top">
     <div class="wrap topbar">
       <a class="brand" href="#top"><i class="pixel" aria-hidden="true"></i>Fiso-Maker</a>
       <nav class="topnav" aria-label="포트폴리오 목차">
-        <a href="#stack">기술 스택</a><a href="#projects">개인 프로젝트</a><a href="#teams">팀 프로젝트</a><a href="#work">현업 경력</a><a href="#background">이력</a><button class="print" type="button" hidden>인쇄</button>
+        <a href="#stack">기술 스택</a><a href="#work">현업 경력</a><a href="#projects">개인 프로젝트</a><a href="#teams">팀 프로젝트</a><a href="#background">이력</a><button class="print" type="button" hidden>인쇄</button>
       </nav>
     </div>
     <div class="wrap hero">
       <span class="eyebrow">게임 서버 개발자</span>
       <h1>연준서</h1>
       <p class="intro">꾸준히 배우고, 맡은 일은 끝까지 책임지겠습니다.</p>
-      <div class="actions"><a class="primary" href="#projects">개인 프로젝트</a><a class="softlink" href="#teams">팀 프로젝트</a><a class="softlink" href="https://github.com/Fiso-Maker">GitHub</a></div>
+      <div class="actions"><a class="primary" href="#work">현업 경력</a><a class="softlink" href="#projects">개인 프로젝트</a><a class="softlink" href="https://github.com/Fiso-Maker">GitHub</a></div>
     </div>
   </header>
   <main>
@@ -184,6 +184,38 @@
       <div class="wrap tools-grid">
         <h2 id="stack-title">기술 스택</h2>
         <ul class="tags" lang="en"><li>Node.js</li><li>JavaScript</li><li>MySQL</li><li>Redis</li><li>AWS</li><li>React</li><li>Git</li><li>Jenkins</li><li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>Jest</li><li>Claude</li><li>Claude Code</li><li>Codex</li><li>ChatGPT</li></ul>
+      </div>
+    </section>
+    <section class="wrap section-grid" id="work" aria-labelledby="work-title">
+      <header class="section-info">
+        <span class="eyebrow" lang="en" aria-hidden="true">EXPERIENCE</span>
+        <h2 id="work-title">현업 경력</h2>
+        <div class="rail-meta"><strong>나인아크</strong>드라칸 스튜디오 프로그램팀<br><time datetime="2022-02">2022.02</time> – <time datetime="2025-04">2025.04</time><small>3년 3개월 · 서버 개발팀 4~5명</small></div>
+      </header>
+      <div class="section-body">
+        <article class="project" id="game-server" aria-labelledby="server-title">
+          <h3 id="server-title">에버소울 게임 서버</h3>
+          <p class="stack" lang="en">Node.js · JavaScript · MySQL · Redis · AWS</p>
+          <h4 id="scope-title">단독 담당 콘텐츠</h4>
+          <dl class="evidence" aria-labelledby="scope-title">
+            <div><dt>우편 시스템</dt><dd>기존 담당자로부터 우편 시스템을 인계받아 서버 로직 전면 개선 및 라이브 서비스 유지보수</dd></div>
+            <div><dt>영지</dt><dd>기존 담당자로부터 영지 콘텐츠를 인계받아 서버 기능 전면 개선 및 라이브 업데이트 반영</dd></div>
+            <div><dt>차원의 미궁</dt><dd>미궁 콘텐츠 진행에 필요한 서버 로직 구현</dd></div>
+            <div id="raid"><dt>길드 레이드</dt><dd>개인·길드 점수 집계와 Redis 순위 조회 구현. 데이터 유실에 대비해 DB에 점수 기록을 보관하고 재집계 결과 검증</dd></div>
+            <div><dt>오색의 비경</dt><dd>오색의 비경 콘텐츠 규칙을 처리하는 서버 로직 구현</dd></div>
+          </dl>
+          <p class="lead"><strong>라이브 업데이트 대응</strong> · 담당 콘텐츠의 변경 사항을 서버에 반영하고 기존 기능 수정·개선</p>
+        </article>
+        <article class="project" id="operations" aria-labelledby="operations-title">
+          <h3 id="operations-title">에버소울 운영툴</h3>
+          <p class="stack" lang="en">React</p>
+          <p class="lead">에버소울 라이브 운영팀이 사용하는 관리자 화면을 React로 직접 개발. 운영자가 화면에서 유저 정보를 확인하고 지급 명령을 실행할 수 있도록 기존 게임 서버 API 연동</p>
+          <dl class="evidence" aria-label="운영툴에서 구현한 기능">
+            <div><dt>유저 정보 조회</dt><dd>운영자가 지정한 유저의 정보를 게임 서버에 요청하고, 응답으로 받은 유저 데이터를 관리자 화면에 표시</dd></div>
+            <div><dt>게임 로그 조회</dt><dd>운영팀이 게임에서 발생한 기록을 확인할 수 있도록 서버의 로그 조회 기능을 관리자 화면에 연결</dd></div>
+            <div><dt>재화·아이템 지급</dt><dd>운영자가 입력한 지급 대상과 지급 내용을 바탕으로 요청을 구성하고, 해당 유저에게 재화나 아이템을 지급하는 명령을 게임 서버에 전달</dd></div>
+          </dl>
+        </article>
       </div>
     </section>
     <section class="personal" id="projects" aria-labelledby="personal-title">
@@ -240,38 +272,6 @@
             <div class="actions links"><a href="https://github.com/NYPC-JSM/2026NYPC">팀 저장소</a></div>
           </article>
         </div>
-      </div>
-    </section>
-    <section class="wrap section-grid" id="work" aria-labelledby="work-title">
-      <header class="section-info">
-        <span class="eyebrow" lang="en" aria-hidden="true">EXPERIENCE</span>
-        <h2 id="work-title">현업 경력</h2>
-        <div class="rail-meta"><strong>나인아크</strong>드라칸 스튜디오 프로그램팀<br><time datetime="2022-02">2022.02</time> – <time datetime="2025-04">2025.04</time><small>3년 3개월 · 서버 개발팀 4~5명</small></div>
-      </header>
-      <div class="section-body">
-        <article class="project" id="game-server" aria-labelledby="server-title">
-          <h3 id="server-title">에버소울 게임 서버</h3>
-          <p class="stack" lang="en">Node.js · JavaScript · MySQL · Redis · AWS</p>
-          <h4 id="scope-title">단독 담당 콘텐츠</h4>
-          <dl class="evidence" aria-labelledby="scope-title">
-            <div><dt>우편 시스템</dt><dd>기존 담당자로부터 우편 시스템을 인계받아 서버 로직 전면 개선 및 라이브 서비스 유지보수</dd></div>
-            <div><dt>영지</dt><dd>기존 담당자로부터 영지 콘텐츠를 인계받아 서버 기능 전면 개선 및 라이브 업데이트 반영</dd></div>
-            <div><dt>차원의 미궁</dt><dd>미궁 콘텐츠 진행에 필요한 서버 로직 구현</dd></div>
-            <div id="raid"><dt>길드 레이드</dt><dd>개인·길드 점수 집계와 Redis 순위 조회 구현. 데이터 유실에 대비해 DB에 점수 기록을 보관하고 재집계 결과 검증</dd></div>
-            <div><dt>오색의 비경</dt><dd>오색의 비경 콘텐츠 규칙을 처리하는 서버 로직 구현</dd></div>
-          </dl>
-          <p class="lead"><strong>라이브 업데이트 대응</strong> · 담당 콘텐츠의 변경 사항을 서버에 반영하고 기존 기능 수정·개선</p>
-        </article>
-        <article class="project" id="operations" aria-labelledby="operations-title">
-          <h3 id="operations-title">에버소울 운영툴</h3>
-          <p class="stack" lang="en">React</p>
-          <p class="lead">에버소울 라이브 운영팀이 사용하는 관리자 화면을 React로 직접 개발. 운영자가 화면에서 유저 정보를 확인하고 지급 명령을 실행할 수 있도록 기존 게임 서버 API 연동</p>
-          <dl class="evidence" aria-label="운영툴에서 구현한 기능">
-            <div><dt>유저 정보 조회</dt><dd>운영자가 지정한 유저의 정보를 게임 서버에 요청하고, 응답으로 받은 유저 데이터를 관리자 화면에 표시</dd></div>
-            <div><dt>게임 로그 조회</dt><dd>운영팀이 게임에서 발생한 기록을 확인할 수 있도록 서버의 로그 조회 기능을 관리자 화면에 연결</dd></div>
-            <div><dt>재화·아이템 지급</dt><dd>운영자가 입력한 지급 대상과 지급 내용을 바탕으로 요청을 구성하고, 해당 유저에게 재화나 아이템을 지급하는 명령을 게임 서버에 전달</dd></div>
-          </dl>
-        </article>
       </div>
     </section>
     <section class="wrap section-grid" id="background" aria-labelledby="history-title">
